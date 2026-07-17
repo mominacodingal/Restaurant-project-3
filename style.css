@@ -1,0 +1,248 @@
+   :root {
+      --color-bg: #1F3327;
+      /* deep forest green */
+      --color-bg-darker: #172720;
+      /* bottom bar, slightly darker */
+      --color-text: #EFE7D8;
+      /* warm cream text on dark bg */
+      --color-text-muted: #B9C4B8;
+      /* softer muted green-grey */
+      --color-gold: #C9973B;
+      /* accent for headings/hover */
+      --color-burgundy: #7A2E2E;
+      /* single sparing accent */
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Inter', sans-serif;
+  }
+
+  * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+  }
+
+  body {
+      font-family: var(--font-body);
+      background: #0e1712;
+      /* page behind footer, so footer edges read clearly */
+      color: var(--color-text);
+  }
+
+  /* ============================
+     NEWSLETTER BAND
+     Sits above the main footer, invites signup.
+     ============================ */
+  .newsletter {
+      background: var(--color-burgundy);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+  }
+
+  .newsletter h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+  }
+
+  .newsletter p {
+      color: var(--color-text);
+      opacity: 0.85;
+      margin-bottom: 1.25rem;
+      font-size: 0.95rem;
+  }
+
+  .newsletter-form {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      max-width: 420px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+  }
+
+  .newsletter-form input[type="email"] {
+      flex: 1;
+      min-width: 200px;
+      padding: 0.7rem 1rem;
+      border-radius: 4px;
+      border: none;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+  }
+
+  .newsletter-form button {
+      background: var(--color-gold);
+      color: #1F3327;
+      border: none;
+      padding: 0.7rem 1.4rem;
+      border-radius: 4px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+  }
+
+  .newsletter-form button:hover,
+  .newsletter-form button:focus-visible {
+      background: #dba94f;
+  }
+
+  /* ============================
+     MAIN FOOTER
+     A 4-column responsive grid: brand, links, contact, social.
+     ============================ */
+  .site-footer {
+      background: var(--color-bg);
+      padding: 3.5rem 1.5rem 2rem;
+  }
+
+  .footer-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+  }
+
+  @media (max-width: 800px) {
+      .footer-grid {
+          grid-template-columns: 1fr 1fr;
+      }
+  }
+
+  @media (max-width: 500px) {
+      .footer-grid {
+          grid-template-columns: 1fr;
+          text-align: center;
+      }
+  }
+
+  .footer-col h4 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      color: var(--color-gold);
+      margin-bottom: 1rem;
+      letter-spacing: 0.02em;
+  }
+
+  /* Brand column */
+  .footer-brand .logo {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+  }
+
+  .footer-brand p {
+      color: var(--color-text-muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      max-width: 260px;
+  }
+
+  @media (max-width: 500px) {
+      .footer-brand p {
+          margin: 0 auto;
+      }
+  }
+
+  /* Quick links column */
+  .footer-links ul {
+      list-style: none;
+  }
+
+  .footer-links li {
+      margin-bottom: 0.6rem;
+  }
+
+  .footer-links a {
+      color: var(--color-text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s ease;
+  }
+
+  .footer-links a:hover,
+  .footer-links a:focus-visible {
+      color: var(--color-gold);
+  }
+
+  /* Contact & hours column */
+  .footer-contact p {
+      color: var(--color-text-muted);
+      font-size: 0.9rem;
+      line-height: 1.7;
+  }
+
+  .footer-contact .hours {
+      margin-top: 0.9rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid rgba(239, 231, 216, 0.15);
+  }
+
+  /* ============================
+     SOCIAL MEDIA COLUMN
+     Circular "stamp" badges, echoing a wax-seal motif.
+     ============================ */
+  .footer-social p {
+      color: var(--color-text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+  }
+
+  .social-icons {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+  }
+
+  @media (max-width: 500px) {
+      .social-icons {
+          justify-content: center;
+      }
+  }
+
+  .social-icons a {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--color-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-gold);
+      text-decoration: none;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+
+  .social-icons a:hover,
+  .social-icons a:focus-visible {
+      background: var(--color-gold);
+      color: var(--color-bg);
+      transform: translateY(-3px);
+  }
+
+  .social-icons svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+  }
+
+  /* ============================
+     BOTTOM BAR
+     Copyright + fine print.
+     ============================ */
+  .footer-bottom {
+      background: var(--color-bg-darker);
+      padding: 1.25rem 1.5rem;
+      text-align: center;
+  }
+
+  .footer-bottom p {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+  }
+
+  .footer-bottom a {
+      color: var(--color-text-muted);
+      text-decoration: underline;
+  }
